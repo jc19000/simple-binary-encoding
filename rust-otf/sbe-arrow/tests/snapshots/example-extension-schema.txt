@@ -1,0 +1,84 @@
+schema id=1 version=2 package="extension" byteOrder=LittleEndian headerType=messageHeader header=HeaderLayout { size: 8, block_length: SizeField { offset: 0, primitive: Uint16 }, template_id: SizeField { offset: 2, primitive: Uint16 }, schema_id: SizeField { offset: 4, primitive: Uint16 }, version: SizeField { offset: 6, primitive: Uint16 } }
+envelope=Single
+
+template 1 Car since=0 first_sbe_column=3
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    serialNumber: Decimal128(20, 0) not null
+    modelYear: Int32 not null
+    available: Utf8
+    code: Utf8
+    someNumbers: list<element: Int64 not null> not null
+    vehicleCode: Utf8 not null
+    extras: struct not null
+      sunRoof: Boolean not null
+      sportsPack: Boolean not null
+      cruiseControl: Boolean not null
+    discountedModel: Utf8 not null
+    engine: struct not null
+      capacity: Int32 not null
+      numCylinders: Int32 not null
+      maxRpm: Int32 not null
+      manufacturerCode: Utf8 not null
+      fuel: Utf8 not null
+      efficiency: Int32 not null
+      boosterEnabled: Utf8
+      booster: struct not null
+        BoostType: Utf8
+        horsePower: Int32 not null
+    uuid: list<element: Int64>
+    cupHolderCount: Int32
+    mileage: Decimal128(20, 0) not null
+    price: Decimal128(20, 0) not null
+    fuelFigures: list<element: struct not null> not null
+      speed: Int32 not null
+      mpg: Float32
+      usageDescription: Utf8 not null
+    performanceFigures: list<element: struct not null> not null
+      octaneRating: Int32 not null
+      acceleration: list<element: struct not null> not null
+        mph: Int32 not null
+        seconds: Float32 not null
+    manufacturer: Utf8 not null
+    model: Utf8 not null
+    activationCode: Utf8 not null
+  plan:
+    block_length=78 leaves=23 structs=[StructOp { since_version: 0, gate_end: 35, nullable: false }, StructOp { since_version: 0, gate_end: 45, nullable: false }, StructOp { since_version: 0, gate_end: 45, nullable: false }]
+    op col=0 @0 uint64x1 since=0 gate_end=8 nullable=false required Scalar(Uint64Decimal)
+    op col=1 @8 uint16x1 since=0 gate_end=10 nullable=false required Scalar(Int32)
+    op col=2 @10 uint8x1 since=0 gate_end=11 nullable=true Optional(Bits(255)) Enum["0=F", "1=T"]
+    op col=3 @11 charx1 since=0 gate_end=12 nullable=true Optional(Bits(0)) Enum["65=A", "66=B", "67=C"]
+    op col=4 @12 uint32x4 since=0 gate_end=28 nullable=false required Array(Int64)
+    op col=5 @28 charx6 since=0 gate_end=34 nullable=false required Chars { utf8: false }
+    op col=6 @34 uint8x1 since=0 gate_end=35 nullable=false required Set { bits: [SetBit { bit: 0, since_version: 0 }, SetBit { bit: 1, since_version: 0 }, SetBit { bit: 2, since_version: 0 }] }
+    op col=9 @35 charx1 since=0 gate_end=35 nullable=false Constant(Str("C")) Enum["67=C"]
+    op col=10 @35 uint16x1 since=0 gate_end=45 nullable=false required Scalar(Int32)
+    op col=11 @37 uint8x1 since=0 gate_end=45 nullable=false required Scalar(Int32)
+    op col=12 @38 uint16x1 since=0 gate_end=45 nullable=false Constant(UInt(9000)) Scalar(Int32)
+    op col=13 @38 charx3 since=0 gate_end=45 nullable=false required Chars { utf8: false }
+    op col=14 @41 charx6 since=0 gate_end=45 nullable=false Constant(Str("Petrol")) Chars { utf8: false }
+    op col=15 @41 int8x1 since=0 gate_end=45 nullable=false required Scalar(Int32)
+    op col=16 @42 uint8x1 since=0 gate_end=45 nullable=true Optional(Bits(255)) Enum["0=F", "1=T"]
+    op col=17 @43 charx1 since=0 gate_end=45 nullable=true Optional(Bits(0)) Enum["75=KERS", "78=NITROUS", "83=SUPERCHARGER", "84=TURBO"]
+    op col=18 @44 uint8x1 since=0 gate_end=45 nullable=false required Scalar(Int32)
+    op col=19 @45 int64x2 since=1 gate_end=61 nullable=true Optional(Bits(9223372036854775808)) Array(Int64)
+    op col=20 @61 uint8x1 since=1 gate_end=62 nullable=true Optional(Bits(255)) Scalar(Int32)
+    op col=21 @62 uint64x1 since=0 gate_end=70 nullable=false required Scalar(Uint64Decimal)
+    op col=22 @70 uint64x1 since=0 gate_end=78 nullable=false required Scalar(Uint64Decimal)
+    group fuelFigures since=0 nullable=false dim=DimLayout { size: 4, block_length: SizeField { offset: 0, primitive: Uint16 }, num_in_group: SizeField { offset: 2, primitive: Uint16 } }
+      block_length=6 leaves=2 structs=[]
+      op col=0 @0 uint16x1 since=0 gate_end=2 nullable=false required Scalar(Int32)
+      op col=1 @2 floatx1 since=2 gate_end=6 nullable=true required Scalar(Float32)
+      var VarOp { since_version: 0, len_prim: Uint32, len_offset: 0, data_offset: 4, utf8: Some(false), nullable: false }
+    group performanceFigures since=0 nullable=false dim=DimLayout { size: 4, block_length: SizeField { offset: 0, primitive: Uint16 }, num_in_group: SizeField { offset: 2, primitive: Uint16 } }
+      block_length=1 leaves=1 structs=[]
+      op col=0 @0 uint8x1 since=0 gate_end=1 nullable=false required Scalar(Int32)
+      group acceleration since=0 nullable=false dim=DimLayout { size: 4, block_length: SizeField { offset: 0, primitive: Uint16 }, num_in_group: SizeField { offset: 2, primitive: Uint16 } }
+        block_length=6 leaves=2 structs=[]
+        op col=0 @0 uint16x1 since=0 gate_end=2 nullable=false required Scalar(Int32)
+        op col=1 @2 floatx1 since=0 gate_end=6 nullable=false required Scalar(Float32)
+    var VarOp { since_version: 0, len_prim: Uint32, len_offset: 0, data_offset: 4, utf8: Some(true), nullable: false }
+    var VarOp { since_version: 0, len_prim: Uint32, len_offset: 0, data_offset: 4, utf8: Some(true), nullable: false }
+    var VarOp { since_version: 0, len_prim: Uint32, len_offset: 0, data_offset: 4, utf8: Some(false), nullable: false }

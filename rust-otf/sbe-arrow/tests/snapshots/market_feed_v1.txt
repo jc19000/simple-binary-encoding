@@ -1,0 +1,137 @@
+schema id=21 version=4 package="example.feed" byteOrder=LittleEndian headerType=messageHeader header=HeaderLayout { size: 8, block_length: SizeField { offset: 0, primitive: Uint16 }, template_id: SizeField { offset: 2, primitive: Uint16 }, schema_id: SizeField { offset: 4, primitive: Uint16 }, version: SizeField { offset: 6, primitive: Uint16 } }
+envelope=U16LengthPrefixed { byte_order: LittleEndian, covers: Message }
+
+template 1001 Heartbeat since=0 first_sbe_column=4
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    _sbe_envelope_index: Int32 not null
+    sendTime: Decimal128(20, 0)
+  plan:
+    block_length=8 leaves=1 structs=[]
+    op col=0 @0 uint64x1 since=0 gate_end=8 nullable=true Optional(Bits(0)) Scalar(Uint64Decimal)
+
+template 1002 BookUpdate since=0 first_sbe_column=4
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    _sbe_envelope_index: Int32 not null
+    sendTime: Decimal128(20, 0)
+    instrumentId: Int64
+    seqNo: Decimal128(20, 0)
+    phase: Utf8
+    exchangeTime: Decimal128(20, 0)
+    levels: list<element: struct not null> not null
+      kind: Utf8
+      side: Utf8
+      level: Int32
+      price: Int64
+      quantity: Decimal128(20, 0)
+  plan:
+    block_length=29 leaves=5 structs=[]
+    op col=0 @0 uint64x1 since=0 gate_end=8 nullable=true Optional(Bits(0)) Scalar(Uint64Decimal)
+    op col=1 @8 uint32x1 since=0 gate_end=12 nullable=true Optional(Bits(4294967295)) Scalar(Int64)
+    op col=2 @12 uint64x1 since=0 gate_end=20 nullable=true Optional(Bits(18446744073709551615)) Scalar(Uint64Decimal)
+    op col=3 @20 uint8x1 since=0 gate_end=21 nullable=true Optional(Bits(255)) Enum["0=Closed", "1=PreOpen", "2=Continuous", "3=Auction"]
+    op col=4 @21 uint64x1 since=4 gate_end=29 nullable=true Optional(Bits(0)) Scalar(Uint64Decimal)
+    group levels since=0 nullable=false dim=DimLayout { size: 2, block_length: SizeField { offset: 0, primitive: Uint8 }, num_in_group: SizeField { offset: 1, primitive: Uint8 } }
+      block_length=19 leaves=5 structs=[]
+      op col=0 @0 charx1 since=0 gate_end=1 nullable=true Optional(Bits(0)) Enum["67=Change", "68=Delete", "78=New"]
+      op col=1 @1 uint8x1 since=0 gate_end=2 nullable=true Optional(Bits(255)) Enum["1=Buy", "2=Sell"]
+      op col=2 @2 uint8x1 since=0 gate_end=3 nullable=true Optional(Bits(255)) Scalar(Int32)
+      op col=3 @3 int64x1 since=0 gate_end=11 nullable=true Optional(Bits(9223372036854775808)) Scalar(Int64)
+      op col=4 @11 uint64x1 since=0 gate_end=19 nullable=true Optional(Bits(18446744073709551615)) Scalar(Uint64Decimal)
+
+template 1003 Trade since=0 first_sbe_column=4
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    _sbe_envelope_index: Int32 not null
+    sendTime: Decimal128(20, 0)
+    instrumentId: Int64
+    tradeId: Decimal128(20, 0)
+    price: Int64
+    quantity: Decimal128(20, 0)
+    aggressor: Utf8
+    flags: struct not null
+      OffBook: Boolean not null
+      Cancelled: Boolean not null
+      Late: Boolean not null
+    venue: Utf8
+  plan:
+    block_length=43 leaves=10 structs=[StructOp { since_version: 0, gate_end: 39, nullable: false }]
+    op col=0 @0 uint64x1 since=0 gate_end=8 nullable=true Optional(Bits(0)) Scalar(Uint64Decimal)
+    op col=1 @8 uint32x1 since=0 gate_end=12 nullable=true Optional(Bits(4294967295)) Scalar(Int64)
+    op col=2 @12 uint64x1 since=0 gate_end=20 nullable=true Optional(Bits(18446744073709551615)) Scalar(Uint64Decimal)
+    op col=3 @20 int64x1 since=0 gate_end=28 nullable=true Optional(Bits(9223372036854775808)) Scalar(Int64)
+    op col=4 @28 uint64x1 since=0 gate_end=36 nullable=true Optional(Bits(18446744073709551615)) Scalar(Uint64Decimal)
+    op col=5 @36 uint8x1 since=0 gate_end=37 nullable=true Optional(Bits(255)) Enum["1=Buy", "2=Sell"]
+    op col=6 @37 uint16x1 since=0 gate_end=39 nullable=false required Set { bits: [SetBit { bit: 0, since_version: 0 }, SetBit { bit: 1, since_version: 0 }, SetBit { bit: 7, since_version: 0 }] }
+    op col=9 @39 charx4 since=3 gate_end=43 nullable=true required Chars { utf8: false }
+
+template 1004 InstrumentStatus since=0 first_sbe_column=4
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    _sbe_envelope_index: Int32 not null
+    sendTime: Decimal128(20, 0)
+    instrumentId: Int64
+    phase: Utf8
+    reason: Utf8 not null
+  plan:
+    block_length=25 leaves=4 structs=[]
+    op col=0 @0 uint64x1 since=0 gate_end=8 nullable=true Optional(Bits(0)) Scalar(Uint64Decimal)
+    op col=1 @8 uint32x1 since=0 gate_end=12 nullable=true Optional(Bits(4294967295)) Scalar(Int64)
+    op col=2 @12 uint8x1 since=0 gate_end=13 nullable=true Optional(Bits(255)) Enum["0=Closed", "1=PreOpen", "2=Continuous", "3=Auction"]
+    op col=3 @13 charx12 since=0 gate_end=25 nullable=false required Chars { utf8: false }
+
+template 1005 Statistics since=3 first_sbe_column=4
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    _sbe_envelope_index: Int32 not null
+    sendTime: Decimal128(20, 0)
+    instrumentId: Int64
+    open: Int64
+    high: Int64
+    low: Int64
+    close: Int64
+    volume: Decimal128(20, 0)
+  plan:
+    block_length=52 leaves=7 structs=[]
+    op col=0 @0 uint64x1 since=3 gate_end=8 nullable=true Optional(Bits(0)) Scalar(Uint64Decimal)
+    op col=1 @8 uint32x1 since=3 gate_end=12 nullable=true Optional(Bits(4294967295)) Scalar(Int64)
+    op col=2 @12 int64x1 since=3 gate_end=20 nullable=true Optional(Bits(9223372036854775808)) Scalar(Int64)
+    op col=3 @20 int64x1 since=3 gate_end=28 nullable=true Optional(Bits(9223372036854775808)) Scalar(Int64)
+    op col=4 @28 int64x1 since=3 gate_end=36 nullable=true Optional(Bits(9223372036854775808)) Scalar(Int64)
+    op col=5 @36 int64x1 since=3 gate_end=44 nullable=true Optional(Bits(9223372036854775808)) Scalar(Int64)
+    op col=6 @44 uint64x1 since=3 gate_end=52 nullable=true Optional(Bits(18446744073709551615)) Scalar(Uint64Decimal)
+
+template 1006 Snapshot since=0 first_sbe_column=4
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    _sbe_envelope_index: Int32 not null
+    sendTime: Decimal128(20, 0)
+    instrumentId: Int64
+    lastSeqNo: Decimal128(20, 0)
+    entries: list<element: struct not null> not null
+      side: Utf8
+      price: Int64
+      quantity: Decimal128(20, 0)
+  plan:
+    block_length=20 leaves=3 structs=[]
+    op col=0 @0 uint64x1 since=0 gate_end=8 nullable=true Optional(Bits(0)) Scalar(Uint64Decimal)
+    op col=1 @8 uint32x1 since=0 gate_end=12 nullable=true Optional(Bits(4294967295)) Scalar(Int64)
+    op col=2 @12 uint64x1 since=0 gate_end=20 nullable=true Optional(Bits(18446744073709551615)) Scalar(Uint64Decimal)
+    group entries since=0 nullable=false dim=DimLayout { size: 2, block_length: SizeField { offset: 0, primitive: Uint8 }, num_in_group: SizeField { offset: 1, primitive: Uint8 } }
+      block_length=17 leaves=3 structs=[]
+      op col=0 @0 uint8x1 since=0 gate_end=1 nullable=true Optional(Bits(255)) Enum["1=Buy", "2=Sell"]
+      op col=1 @1 int64x1 since=0 gate_end=9 nullable=true Optional(Bits(9223372036854775808)) Scalar(Int64)
+      op col=2 @9 uint64x1 since=0 gate_end=17 nullable=true Optional(Bits(18446744073709551615)) Scalar(Uint64Decimal)

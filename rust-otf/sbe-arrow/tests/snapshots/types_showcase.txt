@@ -1,0 +1,127 @@
+schema id=41 version=0 package="example.types" byteOrder=LittleEndian headerType=messageHeader header=HeaderLayout { size: 8, block_length: SizeField { offset: 0, primitive: Uint16 }, template_id: SizeField { offset: 2, primitive: Uint16 }, schema_id: SizeField { offset: 4, primitive: Uint16 }, version: SizeField { offset: 6, primitive: Uint16 } }
+envelope=Single
+
+template 7 AllTypes since=0 first_sbe_column=3
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    c: Utf8 not null
+    i8: Int32 not null
+    i16: Int32 not null
+    i32: Int32 not null
+    i64: Int64 not null
+    u8: Int32 not null
+    u16: Int32 not null
+    u32: Int64 not null
+    u64: Decimal128(20, 0) not null
+    f32: Float32 not null
+    f64: Float64 not null
+    px: Int64
+    ratio: Float32
+    weights: list<element: Float64 not null> not null
+    ids: list<element: Decimal128(20, 0) not null> not null
+    iso: Utf8 not null
+    label: Utf8 not null
+    optI32: Int32
+  plan:
+    block_length=118 leaves=18 structs=[]
+    op col=0 @0 charx1 since=0 gate_end=1 nullable=false required Chars { utf8: false }
+    op col=1 @1 int8x1 since=0 gate_end=2 nullable=false required Scalar(Int32)
+    op col=2 @2 int16x1 since=0 gate_end=4 nullable=false required Scalar(Int32)
+    op col=3 @4 int32x1 since=0 gate_end=8 nullable=false required Scalar(Int32)
+    op col=4 @8 int64x1 since=0 gate_end=16 nullable=false required Scalar(Int64)
+    op col=5 @16 uint8x1 since=0 gate_end=17 nullable=false required Scalar(Int32)
+    op col=6 @17 uint16x1 since=0 gate_end=19 nullable=false required Scalar(Int32)
+    op col=7 @19 uint32x1 since=0 gate_end=23 nullable=false required Scalar(Int64)
+    op col=8 @23 uint64x1 since=0 gate_end=31 nullable=false required Scalar(Uint64Decimal)
+    op col=9 @31 floatx1 since=0 gate_end=35 nullable=false required Scalar(Float32)
+    op col=10 @35 doublex1 since=0 gate_end=43 nullable=false required Scalar(Float64)
+    op col=11 @43 int64x1 since=0 gate_end=51 nullable=true Optional(Bits(0)) Scalar(Int64)
+    op col=12 @51 floatx1 since=0 gate_end=55 nullable=true Optional(NaN) Scalar(Float32)
+    op col=13 @55 doublex3 since=0 gate_end=79 nullable=false required Array(Float64)
+    op col=14 @79 uint64x2 since=0 gate_end=95 nullable=false required Array(Uint64Decimal)
+    op col=15 @95 charx3 since=0 gate_end=98 nullable=false required Chars { utf8: false }
+    op col=16 @98 charx16 since=0 gate_end=114 nullable=false required Chars { utf8: true }
+    op col=17 @114 int32x1 since=0 gate_end=118 nullable=true Optional(Bits(2147483648)) Scalar(Int32)
+
+template 8 EnumsSets since=0 first_sbe_column=3
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    color: Utf8
+    level: Utf8
+    code: Utf8
+    wide: Utf8
+    small: struct not null
+      a: Boolean not null
+      h: Boolean not null
+    mid: struct not null
+      lo: Boolean not null
+      hi: Boolean not null
+    big: struct not null
+      first: Boolean not null
+      last: Boolean not null
+    fixedColor: Utf8 not null
+    fixedLevel: Int32 not null
+  plan:
+    block_length=18 leaves=12 structs=[StructOp { since_version: 0, gate_end: 6, nullable: false }, StructOp { since_version: 0, gate_end: 10, nullable: false }, StructOp { since_version: 0, gate_end: 18, nullable: false }]
+    op col=0 @0 charx1 since=0 gate_end=1 nullable=true Optional(Bits(0)) Enum["66=Blue", "71=Green", "82=Red"]
+    op col=1 @1 uint8x1 since=0 gate_end=2 nullable=true Optional(Bits(255)) Enum["0=Low", "1=High"]
+    op col=2 @2 uint8x1 since=0 gate_end=3 nullable=true Optional(Bits(0)) Enum["1=Alpha", "2=Beta"]
+    op col=3 @3 int16x1 since=0 gate_end=5 nullable=true Optional(Bits(65535)) Enum["300=Plus", "65236=Minus"]
+    op col=4 @5 uint8x1 since=0 gate_end=6 nullable=false required Set { bits: [SetBit { bit: 0, since_version: 0 }, SetBit { bit: 7, since_version: 0 }] }
+    op col=6 @6 uint32x1 since=0 gate_end=10 nullable=false required Set { bits: [SetBit { bit: 0, since_version: 0 }, SetBit { bit: 31, since_version: 0 }] }
+    op col=8 @10 uint64x1 since=0 gate_end=18 nullable=false required Set { bits: [SetBit { bit: 0, since_version: 0 }, SetBit { bit: 63, since_version: 0 }] }
+    op col=10 @18 charx1 since=0 gate_end=18 nullable=false Constant(Str("Green")) Enum["71=Green"]
+    op col=11 @18 uint8x1 since=0 gate_end=18 nullable=false Constant(UInt(1)) Scalar(Int32)
+
+template 9 Constants since=0 first_sbe_column=3
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    version: Int32 not null
+    market: Utf8 not null
+    pi: Float64 not null
+    price: struct not null
+      mantissa: Int64 not null
+      exponent: Int32 not null
+    spread: struct not null
+      bid: struct not null
+        mantissa: Int64 not null
+        exponent: Int32 not null
+      ask: struct not null
+        mantissa: Int64 not null
+        exponent: Int32 not null
+      side: Utf8
+      extra: struct not null
+        count: Int32 not null
+        flags: struct not null
+          a: Boolean not null
+          h: Boolean not null
+    quotes: list<element: struct not null> not null
+      px: struct not null
+        mantissa: Int64 not null
+        exponent: Int32 not null
+      color: Utf8 not null
+  plan:
+    block_length=64 leaves=13 structs=[StructOp { since_version: 0, gate_end: 16, nullable: false }, StructOp { since_version: 0, gate_end: 56, nullable: false }, StructOp { since_version: 0, gate_end: 56, nullable: false }, StructOp { since_version: 0, gate_end: 56, nullable: false }, StructOp { since_version: 0, gate_end: 56, nullable: false }, StructOp { since_version: 0, gate_end: 56, nullable: false }]
+    op col=0 @0 uint16x1 since=0 gate_end=0 nullable=false Constant(UInt(42)) Scalar(Int32)
+    op col=1 @0 charx4 since=0 gate_end=0 nullable=false Constant(Str("XEXA")) Chars { utf8: false }
+    op col=2 @0 doublex1 since=0 gate_end=0 nullable=false Constant(Float(3.25)) Scalar(Float64)
+    op col=3 @8 int64x1 since=0 gate_end=16 nullable=false required Scalar(Int64)
+    op col=4 @16 int8x1 since=0 gate_end=16 nullable=false Constant(Int(-6)) Scalar(Int32)
+    op col=5 @24 int64x1 since=0 gate_end=56 nullable=false required Scalar(Int64)
+    op col=6 @32 int8x1 since=0 gate_end=56 nullable=false Constant(Int(-6)) Scalar(Int32)
+    op col=7 @40 int64x1 since=0 gate_end=56 nullable=false required Scalar(Int64)
+    op col=8 @48 int8x1 since=0 gate_end=56 nullable=false Constant(Int(-6)) Scalar(Int32)
+    op col=9 @52 uint8x1 since=0 gate_end=56 nullable=true Optional(Bits(255)) Enum["0=Low", "1=High"]
+    op col=10 @53 uint16x1 since=0 gate_end=56 nullable=false required Scalar(Int32)
+    op col=11 @55 uint8x1 since=0 gate_end=56 nullable=false required Set { bits: [SetBit { bit: 0, since_version: 0 }, SetBit { bit: 7, since_version: 0 }] }
+    group quotes since=0 nullable=false dim=DimLayout { size: 4, block_length: SizeField { offset: 0, primitive: Uint16 }, num_in_group: SizeField { offset: 2, primitive: Uint16 } }
+      block_length=8 leaves=3 structs=[StructOp { since_version: 0, gate_end: 8, nullable: false }]
+      op col=0 @0 int64x1 since=0 gate_end=8 nullable=false required Scalar(Int64)
+      op col=1 @8 int8x1 since=0 gate_end=8 nullable=false Constant(Int(-6)) Scalar(Int32)
+      op col=2 @8 charx1 since=0 gate_end=8 nullable=false Constant(Str("Blue")) Enum["66=Blue"]

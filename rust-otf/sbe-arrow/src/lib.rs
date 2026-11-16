@@ -23,3 +23,6 @@ pub use sbe_otf::{
     ByteOrder, Envelope, EnvelopeError, LengthCovers, PrimValue, Primitive, SbeDecodeError, SbeIr,
     SbeIrError, SbeIrErrorKind, SbeLimits,
 };
+#[cfg(feature = "encoder")]
+pub use sbe_otf::{EncodeOptions, SbeEncodeError, SbeEncoder, SbeValue};
+pub use sbe_otf::{envelope, ir, primitive};

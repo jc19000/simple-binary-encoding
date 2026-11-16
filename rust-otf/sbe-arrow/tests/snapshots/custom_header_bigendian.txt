@@ -1,0 +1,35 @@
+schema id=51 version=2 package="example.header" byteOrder=BigEndian headerType=frameHeader header=HeaderLayout { size: 12, block_length: SizeField { offset: 6, primitive: Uint16 }, template_id: SizeField { offset: 0, primitive: Uint16 }, schema_id: SizeField { offset: 2, primitive: Uint16 }, version: SizeField { offset: 4, primitive: Uint8 } }
+envelope=Single
+
+template 1 Ping since=0 first_sbe_column=3
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    nonce: Int64 not null
+  plan:
+    block_length=4 leaves=1 structs=[]
+    op col=0 @0 uint32x1 since=0 gate_end=4 nullable=false required Scalar(Int64)
+
+template 2 Report since=0 first_sbe_column=3
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    status: Utf8
+    count: Int64 not null
+    extended: Int64
+    items: list<element: struct not null> not null
+      value: Int32 not null
+      label: Utf8 not null
+    detail: Utf8
+  plan:
+    block_length=14 leaves=3 structs=[]
+    op col=0 @0 uint16x1 since=0 gate_end=2 nullable=true Optional(Bits(65535)) Enum["0=Ok", "500=Failed"]
+    op col=1 @2 int64x1 since=0 gate_end=10 nullable=false required Scalar(Int64)
+    op col=2 @10 uint32x1 since=2 gate_end=14 nullable=true Optional(Bits(4294967295)) Scalar(Int64)
+    group items since=0 nullable=false dim=DimLayout { size: 4, block_length: SizeField { offset: 2, primitive: Uint16 }, num_in_group: SizeField { offset: 0, primitive: Uint8 } }
+      block_length=4 leaves=1 structs=[]
+      op col=0 @0 int32x1 since=0 gate_end=4 nullable=false required Scalar(Int32)
+      var VarOp { since_version: 0, len_prim: Uint16, len_offset: 0, data_offset: 2, utf8: Some(true), nullable: false }
+    var VarOp { since_version: 1, len_prim: Uint16, len_offset: 0, data_offset: 2, utf8: Some(true), nullable: true }

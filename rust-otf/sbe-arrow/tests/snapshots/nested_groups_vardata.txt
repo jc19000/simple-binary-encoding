@@ -1,0 +1,52 @@
+schema id=31 version=1 package="example.nested" byteOrder=LittleEndian headerType=messageHeader header=HeaderLayout { size: 8, block_length: SizeField { offset: 0, primitive: Uint16 }, template_id: SizeField { offset: 2, primitive: Uint16 }, schema_id: SizeField { offset: 4, primitive: Uint16 }, version: SizeField { offset: 6, primitive: Uint16 } }
+envelope=Single
+
+template 1 Basket since=0 first_sbe_column=3
+  arrow:
+    _sbe_template_id: Int32 not null
+    _sbe_schema_version: Int32 not null
+    _sbe_block_length: Int32 not null
+    basketId: Decimal128(20, 0) not null
+    createdNs: Int64 not null
+    orders: list<element: struct not null> not null
+      orderId: Decimal128(20, 0) not null
+      qty: Int32 not null
+      fills: list<element: struct not null> not null
+        fillQty: Int32 not null
+        fillPx: Float64 not null
+        fillVenue: Utf8 not null
+      tags: list<element: struct not null> not null
+        tag: Int32 not null
+      clientRef: Utf8 not null
+      payload: Binary not null
+    notes: list<element: struct not null> not null
+      severity: Int32 not null
+      text: Utf8 not null
+    owner: Utf8 not null
+    signature: Binary not null
+    comment: Utf8
+  plan:
+    block_length=16 leaves=2 structs=[]
+    op col=0 @0 uint64x1 since=0 gate_end=8 nullable=false required Scalar(Uint64Decimal)
+    op col=1 @8 int64x1 since=0 gate_end=16 nullable=false required Scalar(Int64)
+    group orders since=0 nullable=false dim=DimLayout { size: 4, block_length: SizeField { offset: 0, primitive: Uint16 }, num_in_group: SizeField { offset: 2, primitive: Uint16 } }
+      block_length=12 leaves=2 structs=[]
+      op col=0 @0 uint64x1 since=0 gate_end=8 nullable=false required Scalar(Uint64Decimal)
+      op col=1 @8 int32x1 since=0 gate_end=12 nullable=false required Scalar(Int32)
+      group fills since=0 nullable=false dim=DimLayout { size: 2, block_length: SizeField { offset: 0, primitive: Uint8 }, num_in_group: SizeField { offset: 1, primitive: Uint8 } }
+        block_length=12 leaves=2 structs=[]
+        op col=0 @0 int32x1 since=0 gate_end=4 nullable=false required Scalar(Int32)
+        op col=1 @4 doublex1 since=0 gate_end=12 nullable=false required Scalar(Float64)
+        var VarOp { since_version: 0, len_prim: Uint8, len_offset: 0, data_offset: 1, utf8: Some(true), nullable: false }
+      group tags since=0 nullable=false dim=DimLayout { size: 2, block_length: SizeField { offset: 0, primitive: Uint8 }, num_in_group: SizeField { offset: 1, primitive: Uint8 } }
+        block_length=8 leaves=1 structs=[]
+        op col=0 @0 uint16x1 since=0 gate_end=2 nullable=false required Scalar(Int32)
+      var VarOp { since_version: 0, len_prim: Uint8, len_offset: 0, data_offset: 1, utf8: Some(true), nullable: false }
+      var VarOp { since_version: 0, len_prim: Uint16, len_offset: 0, data_offset: 2, utf8: None, nullable: false }
+    group notes since=0 nullable=false dim=DimLayout { size: 4, block_length: SizeField { offset: 0, primitive: Uint16 }, num_in_group: SizeField { offset: 2, primitive: Uint16 } }
+      block_length=1 leaves=1 structs=[]
+      op col=0 @0 uint8x1 since=0 gate_end=1 nullable=false required Scalar(Int32)
+      var VarOp { since_version: 0, len_prim: Uint32, len_offset: 0, data_offset: 4, utf8: Some(false), nullable: false }
+    var VarOp { since_version: 0, len_prim: Uint8, len_offset: 0, data_offset: 1, utf8: Some(true), nullable: false }
+    var VarOp { since_version: 0, len_prim: Uint16, len_offset: 0, data_offset: 2, utf8: None, nullable: false }
+    var VarOp { since_version: 1, len_prim: Uint32, len_offset: 0, data_offset: 4, utf8: Some(false), nullable: true }
