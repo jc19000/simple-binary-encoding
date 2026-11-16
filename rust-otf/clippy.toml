@@ -1,0 +1,3 @@
+# `clippy::unwrap_used` is denied in the workspace; tests may unwrap.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
