@@ -3,6 +3,8 @@
 //! - [`SbeIr::from_xml`]: `sbe:messageSchema` XML to a validated, fully laid-out IR. Every
 //!   offset is resolved (explicit `offset` attributes included) and every input bound is
 //!   checked against [`SbeLimits`], so untrusted schemas can be loaded.
+//! - [`OtfDecoder`]: on-the-fly decoding of messages into [`OtfVisitor`] callbacks, in the
+//!   spirit of sbe-tool's Java `OtfMessageDecoder`.
 //! - [`envelope`]: one message per buffer, or a sequence of `u16` length-prefixed messages.
 //! - `encoder` feature: an IR-driven encoder ([`SbeEncoder`]) for tests, fixtures and load
 //!   generation.
@@ -14,11 +16,14 @@ pub mod envelope;
 mod error;
 pub mod ir;
 mod limits;
+pub mod otf;
 pub mod primitive;
 mod xml;
 
 #[cfg(all(test, feature = "encoder"))]
 mod encoder_tests;
+#[cfg(all(test, feature = "encoder"))]
+mod otf_tests;
 #[cfg(test)]
 mod xml_tests;
 
@@ -28,6 +33,10 @@ pub use envelope::{Envelope, EnvelopeError, LengthCovers};
 pub use error::{SbeDecodeError, SbeIrError, SbeIrErrorKind};
 pub use ir::SbeIr;
 pub use limits::SbeLimits;
+pub use otf::{
+    BitSet, EnumValue, FramedError, MessageHeader, NewerVersion, OtfDecoder, OtfLimits, OtfVisitor,
+    PrimArray, SetValue, Value,
+};
 pub use primitive::{ByteOrder, PrimValue, Primitive};
 
 impl SbeIr {
