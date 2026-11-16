@@ -1,0 +1,28 @@
+[package]
+name = "sbe-otf"
+description = "Runtime-loaded SBE schemas: XML to a validated IR, on-the-fly decoding with a visitor, and an IR-driven encoder"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# roxmltree: read-only DOM without dependencies; it refuses DTDs by default (no entity
+# expansion), which matters for untrusted schemas.
+[dependencies]
+roxmltree = "0.21"
+
+[dev-dependencies]
+sbe-otf = { path = ".", features = ["encoder"] }
+proptest = "1.11"
+serde_json = "1"
+# Allocation counts of the decoder hot path; provides the global allocator of one test.
+dhat = "0.3"
+
+[features]
+# IR-driven encoder: tests, load generation, fixtures. Not tuned for speed.
+encoder = []
+
+[lints]
+workspace = true
