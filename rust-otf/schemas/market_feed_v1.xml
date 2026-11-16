@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<!-- Neutral market-data feed shaped like typical exchange feeds: several templates,
+     standard 8-byte header, every primitive optional with explicit nullValue/minValue/maxValue,
+     two dimension types (uint8/uint8 and uint16/uint8), heavy sinceVersion use, XSLT/vendor
+     namespaces declared on the root, a group carrying up to 150 entries, messages sent in
+     u16-length-prefixed envelopes. Version 4; version 7 is
+     market_feed_v2.xml. -->
+<sbe:messageSchema xmlns:sbe="http://fixprotocol.io/2016/sbe" xmlns:vnd="http://example.invalid/vendor" xmlns:str="http://exslt.org/strings" xmlns:ext="http://exslt.org/common" package="example.feed" id="21" version="4" semanticVersion="2.4.0" description="Example market feed" byteOrder="littleEndian">
+  <types>
+    <type name="u8_t" primitiveType="uint8" nullValue="255" presence="optional" minValue="0" maxValue="254"/>
+    <type name="i8_t" primitiveType="int8" nullValue="-128" presence="optional" minValue="-127" maxValue="127"/>
+    <type name="u16_t" primitiveType="uint16" nullValue="65535" presence="optional" minValue="0" maxValue="65534"/>
+    <type name="u32_t" primitiveType="uint32" nullValue="4294967295" presence="optional" minValue="0" maxValue="4294967294"/>
+    <type name="u64_t" primitiveType="uint64" nullValue="18446744073709551615" presence="optional" minValue="0" maxValue="18446744073709551614"/>
+    <type name="i32_t" primitiveType="int32" nullValue="-2147483648" presence="optional" minValue="-2147483647" maxValue="2147483647"/>
+    <type name="i64_t" primitiveType="int64" nullValue="-9223372036854775808" presence="optional" minValue="-9223372036854775807" maxValue="9223372036854775807"/>
+    <type name="ts_t" primitiveType="uint64" nullValue="0" presence="optional"/>
+    <type name="char1" length="1" primitiveType="char"/>
+    <type name="char4" length="4" primitiveType="char"/>
+    <type name="char12" length="12" primitiveType="char"/>
+    <composite name="messageHeader" description="Message identifiers and length of message root">
+      <type name="blockLength" primitiveType="uint16"/>
+      <type name="templateId" primitiveType="uint16"/>
+      <type name="schemaId" primitiveType="uint16"/>
+      <type name="version" primitiveType="uint16"/>
+    </composite>
+    <composite name="groupSizeEncoding" description="Repeating group dimensions">
+      <type name="blockLength" primitiveType="uint8"/>
+      <type name="numInGroup" primitiveType="uint8" semanticType="NumInGroup"/>
+    </composite>
+    <composite name="groupSizeEncoding16" description="Repeating group dimensions, wide entries">
+      <type name="blockLength" primitiveType="uint16"/>
+      <type name="numInGroup" primitiveType="uint8" semanticType="NumInGroup"/>
+    </composite>
+    <enum name="Side_enum" encodingType="uint8">
+      <validValue name="Buy">1</validValue>
+      <validValue name="Sell">2</validValue>
+    </enum>
+    <enum name="Phase_enum" encodingType="uint8">
+      <validValue name="Closed">0</validValue>
+      <validValue name="PreOpen">1</validValue>
+      <validValue name="Continuous">2</validValue>
+      <validValue name="Auction">3</validValue>
+    </enum>
+    <enum name="UpdateKind_enum" encodingType="char">
+      <validValue name="New">N</validValue>
+      <validValue name="Change">C</validValue>
+      <validValue name="Delete">D</validValue>
+    </enum>
+    <set name="TradeFlags_set" encodingType="uint16">
+      <choice name="OffBook">0</choice>
+      <choice name="Cancelled">1</choice>
+      <choice name="Late">7</choice>
+    </set>
+    <set name="Features_set" encodingType="uint64">
+      <choice name="F0">0</choice>
+      <choice name="F33">33</choice>
+      <choice name="F63">63</choice>
+    </set>
+  </types>
+  <sbe:message name="Heartbeat" id="1001" description="Liveness">
+    <field name="sendTime" id="1" type="ts_t"/>
+  </sbe:message>
+  <sbe:message name="BookUpdate" id="1002" description="Order book levels">
+    <field name="sendTime" id="1" type="ts_t"/>
+    <field name="instrumentId" id="2" type="u32_t"/>
+    <field name="seqNo" id="3" type="u64_t"/>
+    <field name="phase" id="4" type="Phase_enum" presence="optional"/>
+    <field name="exchangeTime" id="5" type="ts_t" sinceVersion="4"/>
+    <group name="levels" id="10" dimensionType="groupSizeEncoding">
+      <field name="kind" id="11" type="UpdateKind_enum"/>
+      <field name="side" id="12" type="Side_enum"/>
+      <field name="level" id="13" type="u8_t"/>
+      <field name="price" id="14" type="i64_t"/>
+      <field name="quantity" id="15" type="u64_t"/>
+    </group>
+  </sbe:message>
+  <sbe:message name="Trade" id="1003" description="Executions">
+    <field name="sendTime" id="1" type="ts_t"/>
+    <field name="instrumentId" id="2" type="u32_t"/>
+    <field name="tradeId" id="3" type="u64_t"/>
+    <field name="price" id="4" type="i64_t"/>
+    <field name="quantity" id="5" type="u64_t"/>
+    <field name="aggressor" id="6" type="Side_enum" presence="optional"/>
+    <field name="flags" id="7" type="TradeFlags_set"/>
+    <field name="venue" id="8" type="char4" sinceVersion="3"/>
+  </sbe:message>
+  <sbe:message name="InstrumentStatus" id="1004" description="Trading status">
+    <field name="sendTime" id="1" type="ts_t"/>
+    <field name="instrumentId" id="2" type="u32_t"/>
+    <field name="phase" id="3" type="Phase_enum"/>
+    <field name="reason" id="4" type="char12"/>
+  </sbe:message>
+  <sbe:message name="Statistics" id="1005" description="Session statistics" sinceVersion="3">
+    <field name="sendTime" id="1" type="ts_t"/>
+    <field name="instrumentId" id="2" type="u32_t"/>
+    <field name="open" id="3" type="i64_t"/>
+    <field name="high" id="4" type="i64_t"/>
+    <field name="low" id="5" type="i64_t"/>
+    <field name="close" id="6" type="i64_t"/>
+    <field name="volume" id="7" type="u64_t"/>
+  </sbe:message>
+  <sbe:message name="Snapshot" id="1006" description="Book snapshot, up to 150 levels">
+    <field name="sendTime" id="1" type="ts_t"/>
+    <field name="instrumentId" id="2" type="u32_t"/>
+    <field name="lastSeqNo" id="3" type="u64_t"/>
+    <group name="entries" id="30" dimensionType="groupSizeEncoding">
+      <field name="side" id="31" type="Side_enum"/>
+      <field name="price" id="32" type="i64_t"/>
+      <field name="quantity" id="33" type="u64_t"/>
+    </group>
+  </sbe:message>
+</sbe:messageSchema>

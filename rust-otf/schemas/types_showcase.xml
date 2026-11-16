@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Enums (char, uint8, named encoding type with its own nullValue, optional), sets (uint8,
+     uint32, uint64), constants (numeric, multi-char, enum field via valueRef, encoded field via
+     valueRef, constant member of a composite), nested composites with explicit offsets and
+     refs, fixed arrays, every primitive type, optional values with explicit nullValue. -->
+<sbe:messageSchema xmlns:sbe="http://fixprotocol.io/2016/sbe" package="example.types" id="41" version="0">
+  <types>
+    <composite name="messageHeader">
+      <type name="blockLength" primitiveType="uint16"/>
+      <type name="templateId" primitiveType="uint16"/>
+      <type name="schemaId" primitiveType="uint16"/>
+      <type name="version" primitiveType="uint16"/>
+    </composite>
+    <composite name="groupSizeEncoding">
+      <type name="blockLength" primitiveType="uint16"/>
+      <type name="numInGroup" primitiveType="uint16"/>
+    </composite>
+    <type name="code_t" primitiveType="uint8" nullValue="0"/>
+    <type name="Px" primitiveType="int64" presence="optional" nullValue="0"/>
+    <type name="Ratio" primitiveType="float" presence="optional"/>
+    <type name="Weights" primitiveType="double" length="3"/>
+    <type name="Ids" primitiveType="uint64" length="2"/>
+    <type name="Iso" primitiveType="char" length="3" characterEncoding="US-ASCII"/>
+    <type name="Label" primitiveType="char" length="16" characterEncoding="UTF-8"/>
+    <type name="Version" primitiveType="uint16" presence="constant">42</type>
+    <type name="Market" primitiveType="char" presence="constant">XEXA</type>
+    <type name="Pi" primitiveType="double" presence="constant">3.25</type>
+    <enum name="Color" encodingType="char">
+      <validValue name="Red">R</validValue>
+      <validValue name="Green">G</validValue>
+      <validValue name="Blue">B</validValue>
+    </enum>
+    <enum name="Level" encodingType="uint8">
+      <validValue name="Low">0</validValue>
+      <validValue name="High">1</validValue>
+    </enum>
+    <enum name="Code" encodingType="code_t">
+      <validValue name="Alpha">1</validValue>
+      <validValue name="Beta">2</validValue>
+    </enum>
+    <enum name="Wide" encodingType="int16" nullValue="-1">
+      <validValue name="Minus">-300</validValue>
+      <validValue name="Plus">300</validValue>
+    </enum>
+    <set name="Small" encodingType="uint8">
+      <choice name="a">0</choice>
+      <choice name="h">7</choice>
+    </set>
+    <set name="Mid" encodingType="uint32">
+      <choice name="lo">0</choice>
+      <choice name="hi">31</choice>
+    </set>
+    <set name="Big" encodingType="uint64">
+      <choice name="first">0</choice>
+      <choice name="last">63</choice>
+    </set>
+    <composite name="Decimal">
+      <type name="mantissa" primitiveType="int64"/>
+      <type name="exponent" primitiveType="int8" presence="constant">-6</type>
+    </composite>
+    <composite name="Spread" description="explicit offsets with gaps">
+      <ref name="bid" type="Decimal"/>
+      <ref name="ask" type="Decimal" offset="16"/>
+      <ref name="side" type="Level" offset="28"/>
+      <composite name="extra">
+        <type name="count" primitiveType="uint16"/>
+        <ref name="flags" type="Small"/>
+      </composite>
+    </composite>
+  </types>
+  <sbe:message name="AllTypes" id="7">
+    <field name="c" id="1" type="char"/>
+    <field name="i8" id="2" type="int8"/>
+    <field name="i16" id="3" type="int16"/>
+    <field name="i32" id="4" type="int32"/>
+    <field name="i64" id="5" type="int64"/>
+    <field name="u8" id="6" type="uint8"/>
+    <field name="u16" id="7" type="uint16"/>
+    <field name="u32" id="8" type="uint32"/>
+    <field name="u64" id="9" type="uint64"/>
+    <field name="f32" id="10" type="float"/>
+    <field name="f64" id="11" type="double"/>
+    <field name="px" id="12" type="Px"/>
+    <field name="ratio" id="13" type="Ratio"/>
+    <field name="weights" id="14" type="Weights"/>
+    <field name="ids" id="15" type="Ids"/>
+    <field name="iso" id="16" type="Iso"/>
+    <field name="label" id="17" type="Label"/>
+    <field name="optI32" id="18" type="int32" presence="optional"/>
+  </sbe:message>
+  <sbe:message name="EnumsSets" id="8">
+    <field name="color" id="1" type="Color"/>
+    <field name="level" id="2" type="Level" presence="optional"/>
+    <field name="code" id="3" type="Code" presence="optional"/>
+    <field name="wide" id="4" type="Wide"/>
+    <field name="small" id="5" type="Small"/>
+    <field name="mid" id="6" type="Mid"/>
+    <field name="big" id="7" type="Big"/>
+    <field name="fixedColor" id="8" type="Color" presence="constant" valueRef="Color.Green"/>
+    <field name="fixedLevel" id="9" type="uint8" presence="constant" valueRef="Level.High"/>
+  </sbe:message>
+  <sbe:message name="Constants" id="9" blockLength="64">
+    <field name="version" id="1" type="Version"/>
+    <field name="market" id="2" type="Market"/>
+    <field name="pi" id="3" type="Pi"/>
+    <field name="price" id="4" type="Decimal" offset="8"/>
+    <field name="spread" id="5" type="Spread" offset="24"/>
+    <group name="quotes" id="10">
+      <field name="px" id="11" type="Decimal"/>
+      <field name="color" id="12" type="Color" presence="constant" valueRef="Color.Blue"/>
+    </group>
+  </sbe:message>
+</sbe:messageSchema>

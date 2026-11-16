@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Custom headerType (members reordered, an extra member, uint8 version), non-standard
+     dimensionType (extra member, uint8 count) and data encoding (uint16 length), big-endian. -->
+<sbe:messageSchema xmlns:sbe="http://fixprotocol.io/2016/sbe" package="example.header" id="51" version="2" byteOrder="bigEndian" headerType="frameHeader">
+  <types>
+    <composite name="frameHeader">
+      <type name="templateId" primitiveType="uint16"/>
+      <type name="schemaId" primitiveType="uint16"/>
+      <type name="version" primitiveType="uint8"/>
+      <type name="flags" primitiveType="uint8"/>
+      <type name="blockLength" primitiveType="uint16"/>
+      <type name="sequence" primitiveType="uint32"/>
+    </composite>
+    <composite name="countedGroup">
+      <type name="numInGroup" primitiveType="uint8"/>
+      <type name="reserved" primitiveType="uint8"/>
+      <type name="blockLength" primitiveType="uint16"/>
+    </composite>
+    <composite name="text16">
+      <type name="length" primitiveType="uint16"/>
+      <type name="varData" primitiveType="char" length="0" characterEncoding="UTF-8"/>
+    </composite>
+    <enum name="Status" encodingType="uint16">
+      <validValue name="Ok">0</validValue>
+      <validValue name="Failed">500</validValue>
+    </enum>
+  </types>
+  <sbe:message name="Ping" id="1">
+    <field name="nonce" id="1" type="uint32"/>
+  </sbe:message>
+  <sbe:message name="Report" id="2">
+    <field name="status" id="1" type="Status"/>
+    <field name="count" id="2" type="int64"/>
+    <field name="extended" id="3" type="uint32" presence="optional" sinceVersion="2"/>
+    <group name="items" id="10" dimensionType="countedGroup">
+      <field name="value" id="11" type="int32"/>
+      <data name="label" id="12" type="text16"/>
+    </group>
+    <data name="detail" id="4" type="text16" sinceVersion="1"/>
+  </sbe:message>
+</sbe:messageSchema>

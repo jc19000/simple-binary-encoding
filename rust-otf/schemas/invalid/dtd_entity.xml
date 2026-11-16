@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE messageSchema [<!ENTITY e SYSTEM "file:///etc/passwd">]>
+<messageSchema id="1" version="0">&e;</messageSchema>

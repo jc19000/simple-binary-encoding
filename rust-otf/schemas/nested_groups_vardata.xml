@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Groups nested on two levels, sibling groups, several varData per block (root and group
+     entries) with uint8/uint16/uint32 length prefixes, string and binary payloads, a group
+     with an explicit blockLength (padded entries) and data added by sinceVersion. -->
+<sbe:messageSchema xmlns:sbe="http://fixprotocol.io/2016/sbe" package="example.nested" id="31" version="1">
+  <types>
+    <composite name="messageHeader">
+      <type name="blockLength" primitiveType="uint16"/>
+      <type name="templateId" primitiveType="uint16"/>
+      <type name="schemaId" primitiveType="uint16"/>
+      <type name="version" primitiveType="uint16"/>
+    </composite>
+    <composite name="groupSizeEncoding">
+      <type name="blockLength" primitiveType="uint16"/>
+      <type name="numInGroup" primitiveType="uint16"/>
+    </composite>
+    <composite name="smallGroup">
+      <type name="blockLength" primitiveType="uint8"/>
+      <type name="numInGroup" primitiveType="uint8"/>
+    </composite>
+    <composite name="shortString">
+      <type name="length" primitiveType="uint8"/>
+      <type name="varData" primitiveType="uint8" length="0" characterEncoding="UTF-8"/>
+    </composite>
+    <composite name="mediumBlob">
+      <type name="length" primitiveType="uint16"/>
+      <type name="varData" primitiveType="uint8" length="0"/>
+    </composite>
+    <composite name="longText">
+      <type name="length" primitiveType="uint32" maxValue="1073741824"/>
+      <type name="varData" primitiveType="uint8" length="0" characterEncoding="US-ASCII"/>
+    </composite>
+  </types>
+  <sbe:message name="Basket" id="1">
+    <field name="basketId" id="1" type="uint64"/>
+    <field name="createdNs" id="2" type="int64"/>
+    <group name="orders" id="10">
+      <field name="orderId" id="11" type="uint64"/>
+      <field name="qty" id="12" type="int32"/>
+      <group name="fills" id="20" dimensionType="smallGroup">
+        <field name="fillQty" id="21" type="int32"/>
+        <field name="fillPx" id="22" type="double"/>
+        <data name="fillVenue" id="23" type="shortString"/>
+      </group>
+      <group name="tags" id="30" dimensionType="smallGroup" blockLength="8">
+        <field name="tag" id="31" type="uint16"/>
+      </group>
+      <data name="clientRef" id="13" type="shortString"/>
+      <data name="payload" id="14" type="mediumBlob"/>
+    </group>
+    <group name="notes" id="40">
+      <field name="severity" id="41" type="uint8"/>
+      <data name="text" id="42" type="longText"/>
+    </group>
+    <data name="owner" id="3" type="shortString"/>
+    <data name="signature" id="4" type="mediumBlob"/>
+    <data name="comment" id="5" type="longText" sinceVersion="1"/>
+  </sbe:message>
+</sbe:messageSchema>
