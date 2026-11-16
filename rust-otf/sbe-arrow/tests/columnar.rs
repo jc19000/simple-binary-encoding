@@ -981,7 +981,7 @@ fn peak_capacity_is_released() {
     assert!(dec.buffered_bytes() <= dec.reserved_bytes());
 }
 
-/// Tester finding (T4.3b): an absurd capacity hint is capped instead of aborting.
+/// An absurd capacity hint is capped instead of aborting.
 #[test]
 fn oversized_capacity_hint_is_capped() {
     let ir = load("market_feed_v1.xml");

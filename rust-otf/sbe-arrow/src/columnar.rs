@@ -24,7 +24,7 @@
 //! - `Err(PushError::Internal(e))`: decoder bug, stop without retry.
 //! - Recursion follows group nesting and struct nesting, both bounded by
 //!   `SbeLimits::max_depth`; threads running the decoder need a 2 MiB stack (the `std`
-//!   default), see `tests/hostile.rs::deepest_accepted_ir_fits_a_small_stack`.
+//!   default), see `tests/stack.rs`.
 
 use std::sync::Arc;
 
