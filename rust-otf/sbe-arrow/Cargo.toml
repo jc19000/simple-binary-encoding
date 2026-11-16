@@ -1,0 +1,31 @@
+[package]
+name = "sbe-arrow"
+description = "Columnar decoding of SBE messages into Arrow record batches, from schemas loaded at run time"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# Only the array, buffer and schema crates, not the `arrow` umbrella: building batches needs
+# no compute kernel.
+[dependencies]
+sbe-otf = { path = "../sbe-otf" }
+arrow-schema = "58.4"
+arrow-array = { version = "58.4", default-features = false }
+arrow-buffer = "58.4"
+
+[dev-dependencies]
+sbe-otf = { path = "../sbe-otf", features = ["encoder"] }
+sbe-arrow = { path = ".", features = ["test-hooks"] }
+proptest = "1.11"
+serde_json = "1"
+dhat = "0.3"
+
+[features]
+# Test-only knobs of the decoder (`SbeColumnar::set_max_column_bytes`).
+test-hooks = []
+
+[lints]
+workspace = true

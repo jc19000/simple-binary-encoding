@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["sbe-otf"]
+members = ["sbe-otf", "sbe-arrow"]
 
 [workspace.package]
 version = "0.1.0"
