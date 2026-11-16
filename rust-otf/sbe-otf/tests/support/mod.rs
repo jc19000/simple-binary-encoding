@@ -4,6 +4,7 @@
 //! - canonical JSON of a decoded message, the format of the golden fixtures (see
 //!   `golden/README.md`): built by an [`OtfJson`] visitor, and expected from an encoder
 //!   input, computed from the IR only;
+//! - golden fixtures produced by sbe-tool's Java `OtfMessageDecoder`;
 //! - a seeded generator of valid encoder inputs for any schema.
 #![allow(dead_code)]
 
@@ -105,6 +106,59 @@ impl Rng {
 }
 
 // ---------- canonical JSON helpers ----------
+
+pub fn unhex(s: &str) -> Result<Vec<u8>, String> {
+    let s: String = s.chars().filter(|c| !c.is_whitespace()).collect();
+    if !s.len().is_multiple_of(2) {
+        return Err("odd hex length".into());
+    }
+    (0..s.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&s[i..i + 2], 16).map_err(|e| e.to_string()))
+        .collect()
+}
+
+/// `expected` matches `actual` (canonical JSON); floats are compared at single precision
+/// when the decoded value is a `float` (exactly representable as f32).
+pub fn json_matches(expected: &Value, actual: &Value, path: &str) -> Result<(), String> {
+    let fail = || Err(format!("{path}: expected {expected}, decoded {actual}"));
+    match (expected, actual) {
+        (Value::Object(e), Value::Object(a)) => {
+            for k in e.keys().chain(a.keys()) {
+                if !e.contains_key(k) || !a.contains_key(k) {
+                    return Err(format!("{path}.{k}: present on one side only"));
+                }
+            }
+            for (k, ev) in e {
+                json_matches(ev, &a[k], &format!("{path}.{k}"))?;
+            }
+            Ok(())
+        }
+        (Value::Array(e), Value::Array(a)) => {
+            if e.len() != a.len() {
+                return fail();
+            }
+            for (i, (ev, av)) in e.iter().zip(a).enumerate() {
+                json_matches(ev, av, &format!("{path}[{i}]"))?;
+            }
+            Ok(())
+        }
+        (Value::Number(e), Value::Number(a)) => {
+            if e == a {
+                return Ok(());
+            }
+            match (e.as_f64(), a.as_f64()) {
+                (Some(x), Some(y)) if (e.is_f64() || a.is_f64()) && x == y => Ok(()),
+                (Some(x), Some(y)) if f64::from(y as f32) == y && (x as f32) == (y as f32) => {
+                    Ok(())
+                }
+                _ => fail(),
+            }
+        }
+        (e, a) if e == a => Ok(()),
+        _ => fail(),
+    }
+}
 
 pub fn float_json(f: f64) -> Value {
     if f.is_nan() {
@@ -844,4 +898,94 @@ pub fn header_block_length(ir: &SbeIr, msg: &[u8]) -> u64 {
     ir.byte_order
         .read_uint(msg, f.offset as usize, f.primitive.size())
         .expect("header")
+}
+
+// ---------- golden fixtures (see `golden/README.md`) ----------
+
+pub fn golden_dir() -> PathBuf {
+    workspace_dir().join("golden").join("fixtures")
+}
+
+/// One message of a fixture: label, bytes, expected canonical rows.
+pub type GoldenMessage = (String, Vec<u8>, Vec<Value>);
+
+/// Schema, envelope and messages of a fixture.
+pub fn golden_parts(
+    name: &str,
+    fixture: &Value,
+) -> Result<(SbeIr, sbe_otf::Envelope, Vec<GoldenMessage>), String> {
+    let schema = fixture["schema"]
+        .as_str()
+        .ok_or_else(|| format!("{name}: missing \"schema\""))?;
+    let envelope = match fixture["envelope"].as_str().unwrap_or("single") {
+        "single" => sbe_otf::Envelope::Single,
+        "u16le" => sbe_otf::Envelope::U16_DEFAULT,
+        other => return Err(format!("{name}: unknown envelope {other:?}")),
+    };
+    let xml = std::fs::read_to_string(schema_path(schema))
+        .map_err(|e| format!("{name}: {schema}: {e}"))?;
+    let ir = SbeIr::from_xml(&xml).map_err(|e| format!("{name}: {e}"))?;
+    let messages = fixture["messages"]
+        .as_array()
+        .ok_or_else(|| format!("{name}: missing \"messages\""))?;
+    let mut out = Vec::new();
+    for (i, m) in messages.iter().enumerate() {
+        let label = format!("{name}/{}", m["name"].as_str().unwrap_or(&i.to_string()));
+        let bytes =
+            unhex(m["hex"].as_str().unwrap_or_default()).map_err(|e| format!("{label}: {e}"))?;
+        let want = m["rows"]
+            .as_array()
+            .ok_or_else(|| format!("{label}: missing \"rows\""))?
+            .clone();
+        out.push((label, bytes, want));
+    }
+    Ok((ir, envelope, out))
+}
+
+/// Every fixture of `golden/fixtures/`, parsed. Empty (with a note) when there is none,
+/// unless `SBE_GOLDEN_REQUIRED=1`.
+pub fn golden_fixtures() -> Vec<(String, Value)> {
+    let required = std::env::var("SBE_GOLDEN_REQUIRED").is_ok_and(|v| v == "1");
+    let mut files: Vec<PathBuf> = std::fs::read_dir(golden_dir())
+        .map(|d| {
+            d.filter_map(|e| e.ok().map(|e| e.path()))
+                .filter(|p| p.extension().is_some_and(|x| x == "json"))
+                .collect()
+        })
+        .unwrap_or_default();
+    files.sort();
+    if files.is_empty() {
+        assert!(!required, "no golden fixture, but SBE_GOLDEN_REQUIRED=1");
+        eprintln!("no golden fixture: sbe-tool oracle skipped");
+    }
+    files
+        .into_iter()
+        .map(|f| {
+            let name = f
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default();
+            let text = std::fs::read_to_string(&f).expect("read fixture");
+            let v = serde_json::from_str(&text).unwrap_or_else(|e| panic!("{name}: {e}"));
+            (name, v)
+        })
+        .collect()
+}
+
+/// The hand-computed fixture of `custom_header_bigendian.xml` used to check the harnesses.
+pub fn hand_fixture() -> Value {
+    serde_json::json!({
+        "generator": "hand-computed",
+        "schema": "custom_header_bigendian.xml",
+        "messages": [{
+            "name": "status-failed",
+            "hex": "000200330200000e00000000 01f4 fffffffffffffffe ffffffff 01000004 00000007 0001 78 0002 6f6b",
+            "rows": [{
+                "_sbe_template_id": 2, "_sbe_schema_version": 2, "_sbe_block_length": 14,
+                "status": "Failed", "count": -2, "extended": null,
+                "items": [{"value": 7, "label": "x"}],
+                "detail": "ok"
+            }]
+        }]
+    })
 }
