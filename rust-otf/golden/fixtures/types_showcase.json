@@ -1,0 +1,226 @@
+{
+  "generator": "sbe-tool OtfMessageDecoder (GoldenGen)",
+  "schema": "types_showcase.xml",
+  "envelope": "single",
+  "messages": [{
+    "name": "AllTypes-v0-0",
+    "hex": "760007002900000071d24daadc572e12733c4f412267f4875f267ea213b02357a0b05951b7eec50000c0bf1800599e17c00042ed9ab43fee0f8642af07ac4f2ca218e99439ffc165c96f851e9af7c18dd6768e0202eec1feffffffffffffff0e5389fea495239d0000004a392b3843765c79447a2a0000000000bf7bb27f",
+    "rows": [{
+      "_sbe_template_id": 7,
+      "_sbe_schema_version": 0,
+      "_sbe_block_length": 118,
+      "c": "q",
+      "i8": -46,
+      "i16": -21939,
+      "i32": 305027036,
+      "i64": -8650175587449619341,
+      "u8": 95,
+      "u16": 32294,
+      "u32": 598741922,
+      "u64": "14262538629953921111",
+      "f32": -1.5,
+      "f64": 8.992781259125046E9,
+      "px": 4793536369327905517,
+      "ratio": 5.772369408E9,
+      "weights": [-8.381877905539593E9, -6.335621206986669E9, -4.0275856517136903E9],
+      "ids": ["18446744073709551614", "11323058424017146638"],
+      "iso": "",
+      "label": "J9+8Cv\\yDz*",
+      "optI32": 2142403519
+    }]
+  }, {
+    "name": "AllTypes-v0-1",
+    "hex": "7600070029000000007e966aba6b10236c708b66835b1c97fe8e0e1432eedba4d4346adec0712cc47a84cf402945ddc79efb418b9a04e2e09128c2bce7944ff0a69ebb8560e3c1000000000000f8bf6c3467d70d6ad2c1165191a34db4fc98000000000000000065634b32680000000000000000000000000000c03c56c0",
+    "rows": [{
+      "_sbe_template_id": 7,
+      "_sbe_schema_version": 0,
+      "_sbe_block_length": 118,
+      "c": "",
+      "i8": 126,
+      "i16": 27286,
+      "i32": 588278714,
+      "i64": -7558065454715277204,
+      "u8": 254,
+      "u16": 3726,
+      "u32": 3689820692,
+      "u64": "3202552871534253220",
+      "f32": -4.44527616E9,
+      "f64": 7.414250964322571E9,
+      "px": -4456151436232451445,
+      "ratio": 4.996429824E9,
+      "weights": [-2.600742364957878E9, -1.5, -1.2357609896125746E9],
+      "ids": ["11023884233445822742", "0"],
+      "iso": "ecK",
+      "label": "2h",
+      "optI32": -1068090176
+    }]
+  }, {
+    "name": "EnumsSets-v0-0",
+    "hex": "1200080029000000476901d4fe81000000000000000000000080",
+    "rows": [{
+      "_sbe_template_id": 8,
+      "_sbe_schema_version": 0,
+      "_sbe_block_length": 18,
+      "color": "Green",
+      "level": "105",
+      "code": "Alpha",
+      "wide": "Minus",
+      "small": {
+        "a": true,
+        "h": true
+      },
+      "mid": {
+        "lo": false,
+        "hi": false
+      },
+      "big": {
+        "first": false,
+        "last": true
+      },
+      "fixedColor": "Green",
+      "fixedLevel": 1
+    }]
+  }, {
+    "name": "EnumsSets-v0-1",
+    "hex": "12000800290000004701012c0100010000000100000000000000",
+    "rows": [{
+      "_sbe_template_id": 8,
+      "_sbe_schema_version": 0,
+      "_sbe_block_length": 18,
+      "color": "Green",
+      "level": "High",
+      "code": "Alpha",
+      "wide": "Plus",
+      "small": {
+        "a": false,
+        "h": false
+      },
+      "mid": {
+        "lo": true,
+        "hi": false
+      },
+      "big": {
+        "first": true,
+        "last": false
+      },
+      "fixedColor": "Green",
+      "fixedLevel": 1
+    }]
+  }, {
+    "name": "Constants-v0-0",
+    "hex": "40000900290000000000000000000000d3c09a5b29280ee800000000000000001f78f234a038b4060000000000000000be62d95e49101bf300000000010000800000000000000000080004001ad470e8d542cf9821484bfe721e6e690100000000000080739cdb2f374dfaf8",
+    "rows": [{
+      "_sbe_template_id": 9,
+      "_sbe_schema_version": 0,
+      "_sbe_block_length": 64,
+      "version": 42,
+      "market": "XEXA",
+      "pi": 3.25,
+      "price": {
+        "mantissa": -1725397449140682541,
+        "exponent": -6
+      },
+      "spread": {
+        "bid": {
+          "mantissa": 483073320769714207,
+          "exponent": -6
+        },
+        "ask": {
+          "mantissa": -929130990811913538,
+          "exponent": -6
+        },
+        "side": "High",
+        "extra": {
+          "count": 0,
+          "flags": {
+            "a": false,
+            "h": true
+          }
+        }
+      },
+      "quotes": [{
+        "px": {
+          "mantissa": -7435650973270223846,
+          "exponent": -6
+        },
+        "color": "Blue"
+      }, {
+        "px": {
+          "mantissa": 7597043100662056993,
+          "exponent": -6
+        },
+        "color": "Blue"
+      }, {
+        "px": {
+          "mantissa": -9223372036854775807,
+          "exponent": -6
+        },
+        "color": "Blue"
+      }, {
+        "px": {
+          "mantissa": -506007108704297869,
+          "exponent": -6
+        },
+        "color": "Blue"
+      }]
+    }]
+  }, {
+    "name": "Constants-v0-1",
+    "hex": "400009002900000000000000000000009682a760e47280fe0000000000000000c9d2cc2357b4f42d000000000000000090777fdd3fa86e340000000001fefff100000000000000000800040077348e41fc807d1d6788a4671a0b8ca76ef96a08e1b688c87a3ecd73c186f67a",
+    "rows": [{
+      "_sbe_template_id": 9,
+      "_sbe_schema_version": 0,
+      "_sbe_block_length": 64,
+      "version": 42,
+      "market": "XEXA",
+      "pi": 3.25,
+      "price": {
+        "mantissa": -107960065857191274,
+        "exponent": -6
+      },
+      "spread": {
+        "bid": {
+          "mantissa": 3311469912379937481,
+          "exponent": -6
+        },
+        "ask": {
+          "mantissa": 3778142129662949264,
+          "exponent": -6
+        },
+        "side": "High",
+        "extra": {
+          "count": 65534,
+          "flags": {
+            "a": true,
+            "h": true
+          }
+        }
+      },
+      "quotes": [{
+        "px": {
+          "mantissa": 2124996420108694647,
+          "exponent": -6
+        },
+        "color": "Blue"
+      }, {
+        "px": {
+          "mantissa": -6373707164600203161,
+          "exponent": -6
+        },
+        "color": "Blue"
+      }, {
+        "px": {
+          "mantissa": -3996743591666189970,
+          "exponent": -6
+        },
+        "color": "Blue"
+      }, {
+        "px": {
+          "mantissa": 8860417482327670394,
+          "exponent": -6
+        },
+        "color": "Blue"
+      }]
+    }]
+  }]
+}

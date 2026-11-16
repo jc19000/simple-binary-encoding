@@ -1,0 +1,109 @@
+{
+  "generator": "sbe-tool OtfMessageDecoder (GoldenGen)",
+  "schema": "sbe-tool/example-schema.xml",
+  "envelope": "single",
+  "messages": [{
+    "name": "Car-v0-0",
+    "hex": "3100010001000000a46383c70bb44e01feff0000feffffff6b438b02feffffff79046b61553b756055000000000004fefff82e297600004da70600030022e53394ba4f02000000233f44720000c0bf0900000046415025466d246e4a4398a7a607d0220000003120762127505f3f697ac3a94067754d386665276536c3a97b5a3569266470342c27010002005b0600010049e45626e5cf6306000200bd6c99b6914f0a86e9c1c3cd2100000055c3a9c3a9315240342f29316e296cc3a93275c3a948412244686468365961632819000000c3a93f4a402521c3a94a79306673c3a97421295867515b593d03000000447738",
+    "rows": [{
+      "_sbe_template_id": 1,
+      "_sbe_schema_version": 0,
+      "_sbe_block_length": 49,
+      "serialNumber": "94210604906275748",
+      "modelYear": 65534,
+      "available": "F",
+      "code": null,
+      "someNumbers": [4294967294, 42681195, 4294967294, 1634403449, 1618295637],
+      "vehicleCode": "U",
+      "extras": {
+        "sunRoof": false,
+        "sportsPack": false,
+        "cruiseControl": true
+      },
+      "discountedModel": "C",
+      "engine": {
+        "capacity": 65534,
+        "numCylinders": 248,
+        "maxRpm": 9000,
+        "manufacturerCode": ".)v",
+        "fuel": "Petrol",
+        "efficiency": 0,
+        "boosterEnabled": "F",
+        "booster": {
+          "BoostType": "77",
+          "horsePower": 167
+        }
+      },
+      "fuelFigures": [{
+        "speed": 58658,
+        "mpg": 6.26054912E9,
+        "usageDescription": "#?"
+      }, {
+        "speed": 29252,
+        "mpg": -1.5,
+        "usageDescription": "FAP%Fm$nJ"
+      }, {
+        "speed": 38979,
+        "mpg": -9.103383552E9,
+        "usageDescription": "1 v!'P_?izé@guM8fe'e6é{Z5i&dp4,'"
+      }],
+      "performanceFigures": [{
+        "octaneRating": 91,
+        "acceleration": [{
+          "mph": 58441,
+          "seconds": -7.688989696E9
+        }]
+      }, {
+        "octaneRating": 99,
+        "acceleration": [{
+          "mph": 27837,
+          "seconds": 4.88932608E9
+        }, {
+          "mph": 34314,
+          "seconds": -4.10533152E8
+        }]
+      }],
+      "manufacturer": "Uéé1R@4/)1n)lé2uéHA\"Dhdh6Yac(",
+      "model": "é?J@%!éJy0fsét!)XgQ[Y=",
+      "activationCode": "Dw8"
+    }]
+  }, {
+    "name": "Car-v0-1",
+    "hex": "3100010001000000f8b045cbd86eafbc0000004340746133788cde62640e1516512bbed5a05b55f67130725a7278065ad524246d5036015481060000000100000009000000c3a9422859745d283e1600000049c3a9665f27787569c3a9c3a9375172473720726d5f160000004368616364c3a926793531476d4a52567353595e3863",
+    "rows": [{
+      "_sbe_template_id": 1,
+      "_sbe_schema_version": 0,
+      "_sbe_block_length": 49,
+      "serialNumber": "13596207677457150200",
+      "modelYear": 0,
+      "available": "F",
+      "code": "C",
+      "someNumbers": [862024768, 1658752120, 370478692, 3586009937, 4132789152],
+      "vehicleCode": "q0rZrx",
+      "extras": {
+        "sunRoof": false,
+        "sportsPack": true,
+        "cruiseControl": true
+      },
+      "discountedModel": "C",
+      "engine": {
+        "capacity": 54618,
+        "numCylinders": 36,
+        "maxRpm": 9000,
+        "manufacturerCode": "$mP",
+        "fuel": "Petrol",
+        "efficiency": 54,
+        "boosterEnabled": "T",
+        "booster": {
+          "BoostType": "TURBO",
+          "horsePower": 129
+        }
+      },
+      "fuelFigures": [],
+      "performanceFigures": [],
+      "manufacturer": "éB(Yt](>",
+      "model": "Iéf_'xuiéé7QrG7 rm_",
+      "activationCode": "Chacdé&y51GmJRVsSY^8c"
+    }]
+  }]
+}

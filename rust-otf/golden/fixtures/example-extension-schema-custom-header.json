@@ -1,0 +1,419 @@
+{
+  "generator": "sbe-tool OtfMessageDecoder (GoldenGen)",
+  "schema": "sbe-tool/example-extension-schema-custom-header.xml",
+  "envelope": "single",
+  "messages": [{
+    "name": "CustomCar-v0-0",
+    "hex": "2d00010001000000000000001dc0b96504c3eab419100041f7e54860d598037d00000000f97cb3ba797c6d41570000c0b24f58000002005400020004001f7b250000005a2e7d62774a77755d712c5b406b442c675a6274226e36663c6f2a60537a2f3f5856266a4e6787210000003f5240495b55454a3f4f42204a2362652d5f5b7a205a705d6751343478266e2e24000027000000324c692e392344757545366f4e2657786669393a5b564f772d4f4d396a5c2420402d65554b206afeff19000000647c37376f55447b615e336d6053672b465f2b685b7a4b256f010001005a06000400b36d0000c0bfddad000000006797a96b77cf26ea574a19cd26000000623c40c3a9692b3340416172795a5859594764c3a97c672434496c3f7b664a555430623d57430d00000023307c4548296430382b65c3a91f0000006d49754f4346513626593e716f48427a497b565149305a38275d2d2f69535d",
+    "rows": [{
+      "_sbe_template_id": 1,
+      "_sbe_schema_version": 0,
+      "_sbe_block_length": 45,
+      "serialNumber": "13036446495031279645",
+      "modelYear": 4121,
+      "available": "F",
+      "code": "A",
+      "someNumbers": [1615390199, 2097387733, 0, 3132325113],
+      "vehicleCode": "y|mAW",
+      "extras": {
+        "sunRoof": false,
+        "sportsPack": false,
+        "cruiseControl": false
+      },
+      "discountedModel": "C",
+      "engine": {
+        "capacity": 45760,
+        "numCylinders": 79,
+        "maxRpm": 9000,
+        "manufacturerCode": "X",
+        "fuel": "Petrol",
+        "efficiency": 2,
+        "boosterEnabled": "F",
+        "booster": {
+          "BoostType": "TURBO",
+          "horsePower": 0
+        }
+      },
+      "uuid": null,
+      "cupHolderCount": null,
+      "fuelFigures": [{
+        "speed": 31519,
+        "mpg": null,
+        "usageDescription": "Z.}bwJwu]q,[@kD,gZbt\"n6f<o*`Sz/?XV&jN"
+      }, {
+        "speed": 34663,
+        "mpg": null,
+        "usageDescription": "?R@I[UEJ?OB J#be-_[z Zp]gQ44x&n.$"
+      }, {
+        "speed": 0,
+        "mpg": null,
+        "usageDescription": "2Li.9#DuuE6oN&Wxfi9:[VOw-OM9j\\$ @-eUK j"
+      }, {
+        "speed": 65534,
+        "mpg": null,
+        "usageDescription": "d|77oUD{a^3m`Sg+F_+h[zK%o"
+      }],
+      "performanceFigures": [{
+        "octaneRating": 90,
+        "acceleration": [{
+          "mph": 28083,
+          "seconds": -1.5
+        }, {
+          "mph": 44509,
+          "seconds": 0.0
+        }, {
+          "mph": 38759,
+          "seconds": -4.151027968E9
+        }, {
+          "mph": 59942,
+          "seconds": -1.60736624E8
+        }]
+      }],
+      "manufacturer": "b<@éi+3@AaryZXYYGdé|g$4Il?{fJUT0b=WC",
+      "model": "#0|EH)d08+eé",
+      "activationCode": "mIuOCFQ6&Y>qoHBzI{VQI0Z8']-/iS]"
+    }]
+  }, {
+    "name": "CustomCar-v0-1",
+    "hex": "2d0001000100000000000000bed5320132cdac005029014179daab90feffffffbfc93aa2feffffff000000000000073cfdcc615e00640153c40200040057dc070000007e456456716f33e69b020000007c4dfeff20000000456539715857464f712c56502c607771612f466d37304859355a437a356f423c62b5060000005045644a272f010004006c060000006e06000200f53e2c8a634ffeff0000c0bf5e060002002c57634fbccf00004f11f7cf5a06000300000000000000709700000000ff6e0000c0bf0c0000003d346ac3a92f2033566c7a522100000036c3a940347a264b3d2e5e69c3a9327a647245537746565ec3a9672a4b6c243d4d1e0000006153787159282437556a36272f4731786a3a33632f62545a3e574b7e4450",
+    "rows": [{
+      "_sbe_template_id": 1,
+      "_sbe_schema_version": 0,
+      "_sbe_block_length": 45,
+      "serialNumber": "48639310646400446",
+      "modelYear": 10576,
+      "available": "T",
+      "code": "A",
+      "someNumbers": [2427181689, 4294967294, 2721761727, 4294967294],
+      "vehicleCode": "",
+      "extras": {
+        "sunRoof": true,
+        "sportsPack": true,
+        "cruiseControl": true
+      },
+      "discountedModel": "C",
+      "engine": {
+        "capacity": 64828,
+        "numCylinders": 204,
+        "maxRpm": 9000,
+        "manufacturerCode": "a^",
+        "fuel": "Petrol",
+        "efficiency": 100,
+        "boosterEnabled": "T",
+        "booster": {
+          "BoostType": "SUPERCHARGER",
+          "horsePower": 196
+        }
+      },
+      "uuid": null,
+      "cupHolderCount": null,
+      "fuelFigures": [{
+        "speed": 56407,
+        "mpg": null,
+        "usageDescription": "~EdVqo3"
+      }, {
+        "speed": 39910,
+        "mpg": null,
+        "usageDescription": "|M"
+      }, {
+        "speed": 65534,
+        "mpg": null,
+        "usageDescription": "Ee9qXWFOq,VP,`wqa/Fm70HY5ZCz5oB<"
+      }, {
+        "speed": 46434,
+        "mpg": null,
+        "usageDescription": "PEdJ'/"
+      }],
+      "performanceFigures": [{
+        "octaneRating": 108,
+        "acceleration": []
+      }, {
+        "octaneRating": 110,
+        "acceleration": [{
+          "mph": 16117,
+          "seconds": 3.817483264E9
+        }, {
+          "mph": 65534,
+          "seconds": -1.5
+        }]
+      }, {
+        "octaneRating": 94,
+        "acceleration": [{
+          "mph": 22316,
+          "seconds": -6.318638592E9
+        }, {
+          "mph": 0,
+          "seconds": -8.290213376E9
+        }]
+      }, {
+        "octaneRating": 90,
+        "acceleration": [{
+          "mph": 0,
+          "seconds": 0.0
+        }, {
+          "mph": 38768,
+          "seconds": 0.0
+        }, {
+          "mph": 28415,
+          "seconds": -1.5
+        }]
+      }],
+      "manufacturer": "=4jé/ 3VlzR",
+      "model": "6é@4z&K=.^ié2zdrESwFV^ég*Kl$=M",
+      "activationCode": "aSxqY($7Uj6'/G1xj:3c/bTZ>WK~DP"
+    }]
+  }, {
+    "name": "CustomCar-v1-0",
+    "hex": "3e00010001000100000000007f9ac16b88baee6431510042feffffff933edac1180cfdbe6f38434a5b3e6800000000d2f9c448334455010000ffffffffffffff7fa82622bb7e1cd8f9fe0200010095d517000000702726336e775456456f4844724b2364494a7e5d2d4d580100030063060000005a06000300d5a80000c0bf1f1a93f1c14ffeff23ef14ce5a060003005cc1bd2c414fe44d0000c0bf76850000000021000000c3a92473295bc3a92f3463704926c3a9366fc3a9c3a9c3a952635e72347552c3a91c0000005dc3a96e766b4929687ac3a97e40c3a92a2c756f64c3a92471305b7d1b0000003c34605e3d6d47327a43606558493e647c613f39422c5e60495065",
+    "rows": [{
+      "_sbe_template_id": 1,
+      "_sbe_schema_version": 1,
+      "_sbe_block_length": 62,
+      "serialNumber": "7272955543336098431",
+      "modelYear": 20785,
+      "available": "F",
+      "code": "B",
+      "someNumbers": [4294967294, 3252305555, 3204254744, 1245919343],
+      "vehicleCode": "[>h",
+      "extras": {
+        "sunRoof": false,
+        "sportsPack": false,
+        "cruiseControl": false
+      },
+      "discountedModel": "C",
+      "engine": {
+        "capacity": 63954,
+        "numCylinders": 196,
+        "maxRpm": 9000,
+        "manufacturerCode": "H3D",
+        "fuel": "Petrol",
+        "efficiency": 85,
+        "boosterEnabled": "T",
+        "booster": {
+          "BoostType": null,
+          "horsePower": 0
+        }
+      },
+      "uuid": [9223372036854775807, -443573232664959320],
+      "cupHolderCount": 254,
+      "fuelFigures": [{
+        "speed": 54677,
+        "mpg": null,
+        "usageDescription": "p'&3nwTVEoHDrK#dIJ~]-MX"
+      }],
+      "performanceFigures": [{
+        "octaneRating": 99,
+        "acceleration": []
+      }, {
+        "octaneRating": 90,
+        "acceleration": [{
+          "mph": 43221,
+          "seconds": -1.5
+        }, {
+          "mph": 6687,
+          "seconds": 6.507668992E9
+        }, {
+          "mph": 65534,
+          "seconds": -6.24675008E8
+        }]
+      }, {
+        "octaneRating": 90,
+        "acceleration": [{
+          "mph": 49500,
+          "seconds": 3.240934656E9
+        }, {
+          "mph": 19940,
+          "seconds": -1.5
+        }, {
+          "mph": 34166,
+          "seconds": 0.0
+        }]
+      }],
+      "manufacturer": "é$s)[é/4cpI&é6oéééRc^r4uRé",
+      "model": "]énvkI)hzé~@é*,uodé$q0[}",
+      "activationCode": "<4`^=mG2zC`eXI>d|a?9B,^`IPe"
+    }]
+  }, {
+    "name": "CustomCar-v1-1",
+    "hex": "3e00010001000100000000000000000000000000c78b0142feffffff5acfd0fa569c1bbe000000004c4d5d427e00e688342a00000023014bac000000000000008000000000000000805b02000400cff12300000045324b48632e6a3c6c212b4d402c3c723e516d733d6f517a7463464862573e20704d6400001c0000007334717926712d40387c29373c5a4f6122364a48453b7c5c3b7a723988291300000031762d2e5b4e4e78517e7159596f797b2e674c00001c000000584c3160764c582d34706074577e226a2e67243d634c6c3f3e495d7d0100020068060002000ce86315d0cdd2db2892674f5a060000000e000000637c3d325748402355566c7643432000000063467952c3a9773069c3a93369556d7bc3a94b4835716e30316d5e627d335f5d120000003876205722206d6538476072675a2952664f",
+    "rows": [{
+      "_sbe_template_id": 1,
+      "_sbe_schema_version": 1,
+      "_sbe_block_length": 62,
+      "serialNumber": "0",
+      "modelYear": 35783,
+      "available": "T",
+      "code": "B",
+      "someNumbers": [4294967294, 4207988570, 3189480534, 0],
+      "vehicleCode": "LM]B~",
+      "extras": {
+        "sunRoof": false,
+        "sportsPack": true,
+        "cruiseControl": true
+      },
+      "discountedModel": "C",
+      "engine": {
+        "capacity": 13448,
+        "numCylinders": 42,
+        "maxRpm": 9000,
+        "manufacturerCode": "",
+        "fuel": "Petrol",
+        "efficiency": 35,
+        "boosterEnabled": "T",
+        "booster": {
+          "BoostType": "KERS",
+          "horsePower": 172
+        }
+      },
+      "uuid": [null, null],
+      "cupHolderCount": 91,
+      "fuelFigures": [{
+        "speed": 61903,
+        "mpg": null,
+        "usageDescription": "E2KHc.j<l!+M@,<r>Qms=oQztcFHbW> pMd"
+      }, {
+        "speed": 0,
+        "mpg": null,
+        "usageDescription": "s4qy&q-@8|)7<ZOa\"6JHE;|\\;zr9"
+      }, {
+        "speed": 10632,
+        "mpg": null,
+        "usageDescription": "1v-.[NNxQ~qYYoy{.gL"
+      }, {
+        "speed": 0,
+        "mpg": null,
+        "usageDescription": "XL1`vLX-4p`tW~\"j.g$=cLl?>I]}"
+      }],
+      "performanceFigures": [{
+        "octaneRating": 104,
+        "acceleration": [{
+          "mph": 59404,
+          "seconds": -4.36382816E8
+        }, {
+          "mph": 56274,
+          "seconds": 3.885115392E9
+        }]
+      }, {
+        "octaneRating": 90,
+        "acceleration": []
+      }],
+      "manufacturer": "c|=2WH@#UVlvCC",
+      "model": "cFyRéw0ié3iUm{éKH5qn01m^b}3_]",
+      "activationCode": "8v W\" me8G`rgZ)RfO"
+    }]
+  }, {
+    "name": "CustomCar-v2-0",
+    "hex": "3e0001000100020000000000cef1e3aba2d98b1666f2004369d8973000000000758e0987a3dc3a07775e4e304600895378cf2d685e560154fec2872f8d0e6b74ee9eee4c914fcab96fff06000100feff30050550040000005e46702a01000000090000002e2a7456234e2d2c31170000007d29327c75437c215e4c50386b292642c3a9c3a92f5a2f150000006546457d4a2469483f7e386a3c59664760737c3026",
+    "rows": [{
+      "_sbe_template_id": 1,
+      "_sbe_schema_version": 2,
+      "_sbe_block_length": 62,
+      "serialNumber": "1624631383288967630",
+      "modelYear": 62054,
+      "available": "F",
+      "code": "C",
+      "someNumbers": [815257705, 0, 2265550453, 121298083],
+      "vehicleCode": "w^N0F",
+      "extras": {
+        "sunRoof": true,
+        "sportsPack": false,
+        "cruiseControl": false
+      },
+      "discountedModel": "C",
+      "engine": {
+        "capacity": 30803,
+        "numCylinders": 207,
+        "maxRpm": 9000,
+        "manufacturerCode": "-h^",
+        "fuel": "Petrol",
+        "efficiency": 86,
+        "boosterEnabled": "T",
+        "booster": {
+          "BoostType": "TURBO",
+          "horsePower": 254
+        }
+      },
+      "uuid": [-1264267885141850174, 8050688251990437534],
+      "cupHolderCount": null,
+      "fuelFigures": [{
+        "speed": 65534,
+        "mpg": 8.926838784E9,
+        "usageDescription": "^Fp*"
+      }],
+      "performanceFigures": [],
+      "manufacturer": ".*tV#N-,1",
+      "model": "})2|uC|!^LP8k)&Béé/Z/",
+      "activationCode": "eFE}J$iH?~8j<YfG`s|0&"
+    }]
+  }, {
+    "name": "CustomCar-v2-1",
+    "hex": "3e0001000100020000000000137d5cd5815e516757890143d5d760e8201c12fbfefffffffeffffff542b3d3e4244bd11c510666b00630154fe33c05355288d3af481de50a7bb38d68cf50600030004090000c0bf270000003a43655c253e395b743a446e447276457b432d67633a2c613850472c4723407e454b3b41333946a93a997505cd040000006c207e789c0d000000000a0000004855587642433c4d435b010002006e06000400feff98cf8bcf5f24218d16ce59fdd49ffa4fdac87563a64f6b060000001a000000c3a9712c413b61286549445dc3a92d592c386c56502d754a5633070000004643237b45c3a90a0000006f482b2d63545f267557",
+    "rows": [{
+      "_sbe_template_id": 1,
+      "_sbe_schema_version": 2,
+      "_sbe_block_length": 62,
+      "serialNumber": "7444835570743541011",
+      "modelYear": 35159,
+      "available": "T",
+      "code": "C",
+      "someNumbers": [3898660821, 4212268064, 4294967294, 4294967294],
+      "vehicleCode": "T+=>BD",
+      "extras": {
+        "sunRoof": true,
+        "sportsPack": false,
+        "cruiseControl": true
+      },
+      "discountedModel": "C",
+      "engine": {
+        "capacity": 50449,
+        "numCylinders": 16,
+        "maxRpm": 9000,
+        "manufacturerCode": "fk",
+        "fuel": "Petrol",
+        "efficiency": 99,
+        "boosterEnabled": "T",
+        "booster": {
+          "BoostType": "TURBO",
+          "horsePower": 254
+        }
+      },
+      "uuid": [-848210375436156877, -8298382884766425471],
+      "cupHolderCount": 245,
+      "fuelFigures": [{
+        "speed": 2308,
+        "mpg": -1.5,
+        "usageDescription": ":Ce\\%>9[t:DnDrvE{C-gc:,a8PG,G#@~EK;A39F"
+      }, {
+        "speed": 15017,
+        "mpg": -1.39942288E8,
+        "usageDescription": "l ~x"
+      }, {
+        "speed": 3484,
+        "mpg": 0.0,
+        "usageDescription": "HUXvBC<MC["
+      }],
+      "performanceFigures": [{
+        "octaneRating": 110,
+        "acceleration": [{
+          "mph": 65534,
+          "seconds": -4.691275776E9
+        }, {
+          "mph": 9311,
+          "seconds": -6.31457856E8
+        }, {
+          "mph": 64857,
+          "seconds": 8.409556992E9
+        }, {
+          "mph": 51418,
+          "seconds": 5.583071744E9
+        }]
+      }, {
+        "octaneRating": 107,
+        "acceleration": []
+      }],
+      "manufacturer": "éq,A;a(eID]é-Y,8lVP-uJV3",
+      "model": "FC#{Eé",
+      "activationCode": "oH+-cT_&uW"
+    }]
+  }]
+}
